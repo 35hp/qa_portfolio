@@ -1,0 +1,21 @@
+{
+  "_note": "Inventory page as standard_user at 1280x800, used by SD-USR-010. Positions in px, compared with a small tolerance.",
+  "images": [
+    "sauce-backpack-1200x1500",
+    "bike-light-1200x1500",
+    "bolt-shirt-1200x1500",
+    "sauce-pullover-1200x1500",
+    "red-onesie-1200x1500",
+    "red-tatt-1200x1500"
+  ],
+  "cartIcon": { "x": 1205, "y": 10, "width": 40, "height": 40 },
+  "sortDropdown": { "x": 1021, "y": 70, "width": 223, "height": 30 },
+  "addButtons": [
+    { "x": 413, "y": 339, "width": 160, "height": 34 },
+    { "x": 968, "y": 339, "width": 160, "height": 34 },
+    { "x": 413, "y": 591, "width": 160, "height": 34 },
+    { "x": 968, "y": 591, "width": 160, "height": 34 },
+    { "x": 413, "y": 843, "width": 160, "height": 34 },
+    { "x": 968, "y": 843, "width": 160, "height": 34 }
+  ]
+}

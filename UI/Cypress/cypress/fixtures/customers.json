@@ -1,0 +1,4 @@
+{
+  "basic": { "firstName": "John", "lastName": "Doe", "postalCode": "12345" },
+  "special": { "firstName": "José María", "lastName": "O'Brien-Smith", "postalCode": "SW1A 1AA" }
+}

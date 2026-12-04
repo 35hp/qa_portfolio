@@ -1,0 +1,25 @@
+{
+  "name": "saucedemo-cypress",
+  "version": "1.0.0",
+  "description": "Cypress UI tests for SauceDemo, based on TestCases/SauceDemo_Test_Cases_Final.xlsx",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run",
+    "test:smoke": "cypress run --expose grepTags=@smoke,grepFilterSpecs=true,grepOmitFiltered=true",
+    "test:regression": "cypress run --expose grepTags=@regression,grepFilterSpecs=true,grepOmitFiltered=true",
+    "test:standard": "cross-env SD_USER=standard_user cypress run",
+    "test:problem": "cross-env SD_USER=problem_user cypress run",
+    "test:performance": "cross-env SD_USER=performance_glitch_user cypress run",
+    "test:error": "cross-env SD_USER=error_user cypress run",
+    "test:visual": "cross-env SD_USER=visual_user cypress run",
+    "test:all-users": "node scripts/run-all-users.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cypress/grep": "^7.0.0",
+    "cross-env": "^10.1.0",
+    "cypress": "^16.5.0"
+  }
+}

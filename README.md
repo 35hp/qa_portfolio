@@ -23,3 +23,10 @@ Site under test: SauceDemo (https://www.saucedemo.com/), a demo online shop. Cov
 Each case has an ID, title, priority (P0-Critical to P3-Low), type, preconditions / test data, numbered steps and an expected result for each step.
 
 Interviewer can review the [Excel file](./TestCases/SauceDemo_Test_Cases_Final.xlsx) or a [CSV preview](./TestCases/SauceDemo_Test_Cases_Preview.csv) viewable on GitHub.
+
+## UI
+UI tests for SauceDemo written in JavaScript with Cypress (https://www.cypress.io/), based on the [TestCases](./TestCases/SauceDemo_Test_Cases_Final.xlsx): one spec per suite, each test named by its Test Case ID.
+
+Every suite runs as one user type per run (standard, problem, performance_glitch, error or visual user), so failures show each user's built-in defects. Tests use Page Objects and are tagged by priority (`@P0`-`@P3`), `@smoke` and `@regression`.
+
+Interviewer can review the [tests](./UI/Cypress/cypress/e2e) or run them from `UI/Cypress`: `npm install`, then `npm test` (standard_user), `npm run test:problem` (or another user type), `npm run test:all-users`, `npm run test:smoke` or `npm run test:regression`.
