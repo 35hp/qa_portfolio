@@ -51,7 +51,8 @@ describe(`TS02 Menu & Logout [${user}]`, () => {
     InventoryPage.shouldBeDisplayed()
   })
 
-  it('SD-MNU-004 Reset App State empties the cart', tags('P2'), () => {
+  // Known defect BUG-001 (BugReports/Bug_Reports.md): buttons keep showing 'Remove' after the reset.
+  it('SD-MNU-004 Reset App State empties the cart [BUG-001]', tags('P2'), () => {
     const products = ['Sauce Labs Backpack', 'Sauce Labs Bike Light', 'Sauce Labs Onesie']
 
     InventoryPage.addToCart(...products)

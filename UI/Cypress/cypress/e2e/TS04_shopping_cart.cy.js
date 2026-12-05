@@ -109,8 +109,9 @@ describe(`TS04 Shopping Cart [${user}]`, () => {
     added.forEach((name) => InventoryPage.shouldShowButton(name, 'Remove'))
   })
 
-  // Assumed business rule from the test case; SauceDemo currently allows it, so this test fails.
-  it('SD-CRT-006 Checkout is not possible with an empty cart', tags('P3'), () => {
+  // Known defect BUG-002 (BugReports/Bug_Reports.md): an empty cart can be checked out.
+  // The expected result is an assumed business rule from the test case.
+  it('SD-CRT-006 Checkout is not possible with an empty cart [BUG-002]', tags('P3'), () => {
     Header.openCart()
     CartPage.shouldBeEmpty()
 

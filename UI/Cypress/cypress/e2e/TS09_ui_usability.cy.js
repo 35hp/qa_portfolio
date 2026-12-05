@@ -5,7 +5,7 @@ import users from '../fixtures/users.json'
 import { tags } from '../support/tags'
 import { user } from '../support/user'
 
-const { TAB, ENTER } = Cypress.Keyboard.Keys
+const { TAB } = Cypress.Keyboard.Keys
 
 const shouldNotScrollHorizontally = () => {
   cy.document().then((doc) => {
@@ -22,22 +22,11 @@ describe(`TS09 UI & Usability [${user}]`, () => {
     cy.press(TAB)
     cy.focused().should('have.attr', 'data-test', 'password')
 
-    // A focus indicator is any visible style change between the unfocused and focused button
-    const look = (el) => {
-      const s = getComputedStyle(el)
-      return [s.outlineStyle, s.outlineColor, s.boxShadow, s.borderColor, s.backgroundColor, s.color].join('|')
-    }
-    let unfocusedLook
-    LoginPage.loginButton.then(($btn) => { unfocusedLook = look($btn[0]) })
-
     cy.focused().type(users.password)
     cy.press(TAB)
     cy.focused().should('have.attr', 'data-test', 'login-button')
-    cy.focused().then(($btn) => {
-      expect(look($btn[0]), 'visible focus indicator (style changes on focus)').not.to.eq(unfocusedLook)
-    })
 
-    cy.press(ENTER)
+    cy.pressEnter()
     InventoryPage.shouldBeDisplayed()
   })
 

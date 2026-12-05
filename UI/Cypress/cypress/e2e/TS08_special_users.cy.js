@@ -72,10 +72,12 @@ describe(`TS08 Special Users [${user}]`, () => {
       InventoryPage.names().should('deep.equal', products.map((p) => p.name))
       InventoryPage.prices().should('deep.equal', products.map((p) => p.price))
 
-      Header.cartLink.then(($el) => expectSamePosition(rect($el[0]), baseline.cartIcon, 'cart icon'))
-      InventoryPage.sortSelect.then(($el) => expectSamePosition(rect($el[0]), baseline.sortDropdown, 'sort dropdown'))
+      // Chrome and Edge share the 'chromium' layout; Firefox has its own
+      const layout = baseline.layouts[Cypress.browser.family]
+      Header.cartLink.then(($el) => expectSamePosition(rect($el[0]), layout.cartIcon, 'cart icon'))
+      InventoryPage.sortSelect.then(($el) => expectSamePosition(rect($el[0]), layout.sortDropdown, 'sort dropdown'))
       InventoryPage.items.find('button').each(($btn, i) => {
-        expectSamePosition(rect($btn[0]), baseline.addButtons[i], `button ${i + 1}`)
+        expectSamePosition(rect($btn[0]), layout.addButtons[i], `button ${i + 1}`)
       })
 
       InventoryPage.addToCart('Sauce Labs Backpack')

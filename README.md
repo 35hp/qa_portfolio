@@ -29,4 +29,5 @@ UI tests for SauceDemo written in JavaScript with Cypress (https://www.cypress.i
 
 Every suite runs as one user type per run (standard, problem, performance_glitch, error or visual user), so failures show each user's built-in defects. Tests use Page Objects and are tagged by priority (`@P0`-`@P3`), `@smoke` and `@regression`.
 
-Interviewer can review the [tests](./UI/Cypress/cypress/e2e) or run them from `UI/Cypress`: `npm install`, then `npm test` (standard_user), `npm run test:problem` (or another user type), `npm run test:all-users`, `npm run test:smoke` or `npm run test:regression`.
+Interviewer can review the [tests](./UI/Cypress/cypress/e2e) or run them from `UI/Cypress`: `npm install`, then `npm test` (standard_user), `npm run test:problem` (or another user type), `npm run test:all-users`, `npm run test:smoke` or `npm run test:regression`.\
+Tests run in Chrome by default; set `SD_BROWSER=firefox` or `SD_BROWSER=edge` for other browsers (Electron is not used).
