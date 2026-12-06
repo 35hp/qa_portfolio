@@ -145,6 +145,17 @@ npm run test:parallel -- --expose grepTags=@smoke
 
 - Each run's full output goes to `cypress/logs/<browser>-<user>.log`; the terminal only shows
   when runs start and finish, and the summary with the Test Case IDs of every failed test.
+- After the summary comes a **results map**: one row per test, one column per user type and
+  browser (`·` passed, `X` failed, `-` not run). It is also saved as `cypress/logs/results.md`
+  (a Markdown table). Example:
+
+  ```
+  Test         Std C   Std F  Prob C  Prob F  Perf C  Perf F
+  SD-MNU-003       ·       ·       X       X       ·       ·
+  SD-MNU-004       X       X       X       X       X       X
+  SD-USR-005       ·       ·       ·       ·       X       X
+  Failed           2       2      20      20       4       4
+  ```
 - Screenshots go to `cypress/screenshots/<browser>/<user>/`, so runs do not overwrite each other.
 - Each browser needs about 1 GB of memory. Raising `SD_PARALLEL` above the number of CPU cores
   slows every run down and can make the load-time tests (SD-USR-005, SD-USR-006) fail for
