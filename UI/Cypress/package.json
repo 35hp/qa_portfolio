@@ -15,7 +15,8 @@
     "test:performance": "cross-env SD_USER=performance_glitch_user node scripts/cypress-run.js",
     "test:error": "cross-env SD_USER=error_user node scripts/cypress-run.js",
     "test:visual": "cross-env SD_USER=visual_user node scripts/cypress-run.js",
-    "test:all-users": "node scripts/run-all-users.js"
+    "test:all-users": "node scripts/run-all-users.js",
+    "test:parallel": "node scripts/run-parallel.js"
   },
   "author": "",
   "license": "ISC",

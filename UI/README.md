@@ -55,6 +55,7 @@ All commands below are run from the `UI/Cypress` folder.
 | `npm run test:smoke` | Only tests tagged `@smoke` |
 | `npm run test:regression` | Only tests tagged `@regression` (P0 and P1) |
 | `npm run test:all-users` | All suites once per user type, then a summary |
+| `npm run test:parallel` | All suites for every user type in every browser, several at a time ([details](#run-everything-in-parallel)) |
 | `npm run cy:open` | Opens the Cypress app to pick and watch tests interactively |
 
 ### Choose a user type
@@ -109,6 +110,46 @@ On Windows (cmd or PowerShell), use the `cross-env` package that is already inst
 npx cross-env SD_USER=problem_user SD_BROWSER=firefox npm test
 ```
 
+### Run everything in parallel
+
+`npm run test:parallel` runs the full suite for every user type in Chrome, Firefox and Edge
+(15 runs), 3 at a time instead of one after another. On a 6-core machine this takes about
+15 minutes instead of about 50:
+
+```
+START  chrome   performance_glitch_user
+FAIL   chrome   standard_user            2 failed  87s  (4/15)
+...
+=== Summary by browser and user type (878s in total) ===
+FAIL  chrome   standard_user            2 failed test(s)   cypress/logs/chrome-standard_user.log
+      SD-CRT-006, SD-MNU-004
+FAIL  chrome   problem_user             20 failed test(s)   cypress/logs/chrome-problem_user.log
+      SD-CHK-002, SD-CHK-003, SD-CHK-004, SD-CHK-005, SD-CHK-006, SD-CRT-002, SD-CRT-004, SD-CRT-006
+      ...
+...
+```
+
+| Setting | Values | Default |
+|---|---|---|
+| `SD_BROWSERS` | Comma-separated browsers | `chrome,firefox,edge` |
+| `SD_USERS` | Comma-separated user types | all five |
+| `SD_PARALLEL` | How many runs at the same time | `3` |
+
+```bash
+# Chrome and Firefox only, 2 at a time
+SD_BROWSERS=chrome,firefox SD_PARALLEL=2 npm run test:parallel
+
+# Smoke tests everywhere
+npm run test:parallel -- --expose grepTags=@smoke
+```
+
+- Each run's full output goes to `cypress/logs/<browser>-<user>.log`; the terminal only shows
+  when runs start and finish, and the summary with the Test Case IDs of every failed test.
+- Screenshots go to `cypress/screenshots/<browser>/<user>/`, so runs do not overwrite each other.
+- Each browser needs about 1 GB of memory. Raising `SD_PARALLEL` above the number of CPU cores
+  slows every run down and can make the load-time tests (SD-USR-005, SD-USR-006) fail for
+  `standard_user`. If that happens, lower `SD_PARALLEL` or use `npm run test:all-users`.
+
 ### Run one spec or one test
 
 Anything after `--` is passed straight to `cypress run`:
@@ -130,12 +171,13 @@ npm test -- --expose grepTags=@P0
 |---|---|---|
 | `SD_USER` | `standard_user`, `problem_user`, `performance_glitch_user`, `error_user`, `visual_user` | `standard_user` |
 | `SD_BROWSER` | `chrome`, `firefox`, `edge` | `chrome` |
+| `SD_BROWSERS`, `SD_USERS`, `SD_PARALLEL` | See [Run everything in parallel](#run-everything-in-parallel) | all browsers, all users, 3 |
 | `--expose grepTags=...` | `@smoke`, `@regression`, `@P0`, `@P1`, `@P2`, `@P3` | all tests |
 | `--expose grep=...` | Part of a test title, e.g. `SD-CRT` | all tests |
 
 ### Results
 
-- Results are printed in the terminal.
+- Results are printed in the terminal (`test:parallel` also saves each run's output in `cypress/logs/`).
 - Screenshots of failed tests are saved in `cypress/screenshots/` (not committed to git).
 - Video recording is turned off.
 
@@ -150,7 +192,8 @@ UI/
     ├── package.json           Dependencies and npm scripts (the commands above)
     ├── scripts/
     │   ├── cypress-run.js     Starts Cypress in the chosen browser (SD_BROWSER)
-    │   └── run-all-users.js   Runs all suites once per user type and prints a summary
+    │   ├── run-all-users.js   Runs all suites once per user type and prints a summary
+    │   └── run-parallel.js    Runs every user type in every browser, several at a time
     └── cypress/
         ├── e2e/               Test specs, one per suite (TS01 … TS10)
         ├── pages/             Page Objects: selectors and actions for each page
