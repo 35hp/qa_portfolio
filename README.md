@@ -31,3 +31,5 @@ Every suite runs as one user type per run (standard, problem, performance_glitch
 
 Interviewer can review the [tests](./UI/Cypress/cypress/e2e) or run them from `UI/Cypress`: `npm install`, then `npm test` (standard_user), `npm run test:problem` (or another user type), `npm run test:all-users`, `npm run test:smoke` or `npm run test:regression`.\
 Tests run in Chrome by default; set `SD_BROWSER=firefox` or `SD_BROWSER=edge` for other browsers (Electron is not used).
+
+See the [UI README](./UI/README.md) for full setup, all run options and project structure.
