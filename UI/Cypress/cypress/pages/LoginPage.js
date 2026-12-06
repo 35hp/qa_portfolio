@@ -1,3 +1,5 @@
+import { PAGE_LOAD_TIMEOUT } from '../support/timing'
+
 class LoginPage {
   get username() { return cy.get('[data-test="username"]') }
   get password() { return cy.get('[data-test="password"]') }
@@ -28,7 +30,7 @@ class LoginPage {
   }
 
   shouldBeDisplayed() {
-    cy.location('pathname').should('eq', '/')
+    cy.location('pathname', { timeout: PAGE_LOAD_TIMEOUT }).should('eq', '/')
     this.username.should('be.visible')
     this.password.should('be.visible').and('have.attr', 'type', 'password')
     this.loginButton.should('be.visible')

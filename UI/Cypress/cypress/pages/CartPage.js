@@ -1,3 +1,5 @@
+import { PAGE_LOAD_TIMEOUT } from '../support/timing'
+
 const textsOf = ($els) => Cypress._.map($els, (el) => el.innerText.trim())
 
 class CartPage {
@@ -21,7 +23,7 @@ class CartPage {
   names() { return this.itemNames.then(textsOf) }
 
   shouldBeDisplayed() {
-    cy.location('pathname').should('eq', '/cart.html')
+    cy.location('pathname', { timeout: PAGE_LOAD_TIMEOUT }).should('eq', '/cart.html')
     cy.get('[data-test="title"]').should('have.text', 'Your Cart')
   }
 

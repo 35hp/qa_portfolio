@@ -1,3 +1,5 @@
+import { PAGE_LOAD_TIMEOUT } from '../support/timing'
+
 class ProductPage {
   get image() { return cy.get('.inventory_details_img') }
   get name() { return cy.get('[data-test="inventory-item-name"]') }
@@ -7,8 +9,13 @@ class ProductPage {
   get removeButton() { return cy.get('[data-test="remove"]') }
   get backButton() { return cy.get('[data-test="back-to-products"]') }
 
+  shouldBeDisplayed() {
+    cy.location('pathname', { timeout: PAGE_LOAD_TIMEOUT }).should('eq', '/inventory-item.html')
+    this.name.should('be.visible')
+  }
+
   shouldShowProduct(name, price) {
-    cy.location('pathname').should('eq', '/inventory-item.html')
+    this.shouldBeDisplayed()
     this.image.should('be.visible')
     this.name.should('have.text', name)
     this.description.should('be.visible').and('not.be.empty')

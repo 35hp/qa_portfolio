@@ -1,13 +1,5 @@
 {
-  "_note": "Inventory page as standard_user at 1280x800, used by SD-USR-010. Positions in px, compared with a small tolerance. Layouts differ per browser family because Firefox headless scrollbars take no page width.",
-  "images": [
-    "sauce-backpack-1200x1500",
-    "bike-light-1200x1500",
-    "bolt-shirt-1200x1500",
-    "sauce-pullover-1200x1500",
-    "red-onesie-1200x1500",
-    "red-tatt-1200x1500"
-  ],
+  "_note": "Inventory page as standard_user at 1280x800, used by SD-USR-010 for every user type. Positions in px, compared with a small tolerance. Layouts differ per browser family because Firefox headless scrollbars take no page width.",
   "layouts": {
     "chromium": {
       "cartIcon": { "x": 1205, "y": 10, "width": 40, "height": 40 },

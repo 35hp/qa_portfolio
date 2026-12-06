@@ -66,17 +66,19 @@ Every run uses **one** user type for all suites.
 |---|---|---|
 | `npm run test:standard` | `standard_user` | Normal behaviour |
 | `npm run test:problem` | `problem_user` | Wrong images, broken buttons and forms |
-| `npm run test:performance` | `performance_glitch_user` | Slow responses (timeouts are raised to 10 s) |
+| `npm run test:performance` | `performance_glitch_user` | Slow page loads (fails the load-time checks) |
 | `npm run test:error` | `error_user` | Errors on some actions |
 | `npm run test:visual` | `visual_user` | Layout and visual differences |
 
-Failures for users other than `standard_user` are **expected**: they show that user's defects.
+`standard_user` is the reference: it fails only the two known site bugs, which affect every user
+([BUG-001 and BUG-002](../BugReports/Bug_Reports.md), tests marked `[BUG-00x]` in their titles).
+Any extra failure for another user type is **expected**: it shows that user's defects.
 
 `npm run test:all-users` runs everything five times (once per user) and ends with a summary like:
 
 ```
 === Summary by user type ===
-PASS  standard_user            0 failed test(s)
+FAIL  standard_user            2 failed test(s)
 FAIL  problem_user             <n> failed test(s)
 ...
 ```
@@ -197,16 +199,17 @@ Selectors use the site's `data-test` attributes, for example `[data-test="login-
 | `products.json` | Expected product names and prices |
 | `customers.json` | Names and postal codes for checkout forms |
 | `messages.json` | Expected error and info messages |
-| `visual-baseline.json` | Reference layout of the Inventory page, used by the `visual_user` test |
+| `visual-baseline.json` | Reference layout of the Inventory page (as `standard_user`), used by SD-USR-010 |
 
 ### Shared code (`cypress/support/`)
 
 | File | Purpose |
 |---|---|
-| `e2e.js` | Loaded before every spec: registers tag filtering and commands, raises timeouts for `performance_glitch_user` |
+| `e2e.js` | Loaded before every spec: registers tag filtering and custom commands |
 | `commands.js` | Custom commands: `cy.login()` and `cy.pressEnter()` |
-| `user.js` | Reads the user type of the run and provides `onlyFor()` |
+| `user.js` | Reads and checks the user type of the run |
 | `tags.js` | Builds tags for a test from its priority |
+| `timing.js` | Page load timeout (15 s) and page load budget (4 s) |
 
 ---
 
@@ -215,12 +218,18 @@ Selectors use the site's `data-test` attributes, for example `[data-test="login-
 ### One user type per run
 
 The user type is read once at the start of a run, from `SD_USER` (or `--expose user=<name>`).
-Every spec logs in as that user, and suite titles show it, e.g. `TS01 Login [problem_user]`.
+Every test logs in as that user (tests of blocked logins also try `locked_out_user`),
+and suite titles show it, e.g. `TS01 Login [problem_user]`.
 An unknown user type stops the run with a clear error.
 
-A few tests only make sense for one user type, for example
-"`problem_user`: every product shows its own image". They are wrapped in `onlyFor(...)`
-in `TS08_special_users.cy.js` and are skipped in runs of other users.
+Every test runs for every user type. Tests written with one special user in mind
+(TS08 Special Users) check behaviour any user should have, so `standard_user` passes them
+and each special user fails only on its own defect, for example `problem_user` on
+"SD-USR-001 Every product shows its own image".
+
+Six manual cases have no test of their own, because they repeat other suites for one user:
+SD-USR-002, 003, 004 (`problem_user`: sorting, add/remove, checkout form) and SD-USR-007, 008, 009
+(`error_user`: add/remove, sorting, checkout). They are covered by running TS03–TS06 as that user.
 
 ### Tags
 
@@ -245,6 +254,28 @@ Filtering by tags is done by the [@cypress/grep](https://github.com/cypress-io/c
 Tests whose precondition is "logged in" call `cy.login()`.
 It logs in through the UI once per user and reuses the saved session,
 so the login form is not filled again in every test.
+
+### Slow pages and load times
+
+Waiting for a page and judging its speed are kept apart, and both work the same for every user type:
+
+- **Waiting:** each page object's `shouldBeDisplayed()` waits up to 15 s (`PAGE_LOAD_TIMEOUT`)
+  for its page to load. Other commands keep Cypress's default 4 s. A slow page therefore does
+  not stop a test or skip the rest of a suite.
+- **Judging speed:** two performance tests in TS08 measure load times:
+
+| Test | Checks | Fails for |
+|---|---|---|
+| SD-USR-005 | Login reaches the product list within 2 s | `performance_glitch_user` |
+| SD-USR-006 | Every page loads within 4 s (`PAGE_LOAD_BUDGET_MS`) | `performance_glitch_user` |
+
+SD-USR-006 opens each page directly by URL (login, inventory, product, cart and the three
+checkout pages), so other users' checkout defects cannot fail it. It is a soft check:
+it times every page without stopping, then fails once at the end with a list of all slow pages, for example:
+
+```
+pages slower than 4000 ms: expected [ 'Inventory (5083 ms)' ] to be empty
+```
 
 ### Browser handling
 
@@ -274,6 +305,7 @@ so the login form is not filled again in every test.
 | Browser not found | Install that browser, or run with a different `SD_BROWSER` |
 | `cypress: command not found` | Run `npm install` in `UI/Cypress` first |
 | Many failures for a non-standard user | Expected: those users have built-in defects |
+| `standard_user` fails SD-MNU-004 and SD-CRT-006 | Expected: known site bugs BUG-001 and BUG-002 |
 | Timeouts | Check your internet connection; the site is live, not local |
 
 Defects found by these tests are written up in [Bug Reports](../BugReports/Bug_Reports.md).

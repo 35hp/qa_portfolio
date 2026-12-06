@@ -1,3 +1,5 @@
+import { PAGE_LOAD_TIMEOUT } from '../support/timing'
+
 const textsOf = ($els) => Cypress._.map($els, (el) => el.innerText.trim())
 const toPrice = (text) => Number(text.replace(/[^0-9.]/g, ''))
 
@@ -17,7 +19,7 @@ class CheckoutOverviewPage {
   prices() { return this.itemPrices.then(($els) => textsOf($els).map(toPrice)) }
 
   shouldBeDisplayed() {
-    cy.location('pathname').should('eq', '/checkout-step-two.html')
+    cy.location('pathname', { timeout: PAGE_LOAD_TIMEOUT }).should('eq', '/checkout-step-two.html')
     cy.get('[data-test="title"]').should('have.text', 'Checkout: Overview')
   }
 

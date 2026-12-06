@@ -1,5 +1,6 @@
 import LoginPage from '../pages/LoginPage'
 import users from '../fixtures/users.json'
+import { PAGE_LOAD_TIMEOUT } from './timing'
 
 /**
  * Logs in through the UI once per user and caches the session cookie,
@@ -12,7 +13,7 @@ Cypress.Commands.add('login', (username = users.standard) => {
     () => {
       LoginPage.visit()
       LoginPage.login(username, users.password)
-      cy.location('pathname', { timeout: 15000 }).should('eq', '/inventory.html')
+      cy.location('pathname', { timeout: PAGE_LOAD_TIMEOUT }).should('eq', '/inventory.html')
     },
     {
       validate: () => cy.getCookie('session-username').should('exist'),

@@ -88,17 +88,18 @@ describe(`TS10 End-to-End [${user}]`, () => {
   })
 
   it(
-    'SD-E2E-002 Alternate paths: blocked login, cancel and reset flows, 6-item purchase',
+    'SD-E2E-002 Alternate paths: blocked logins, cancel and reset flows, 6-item purchase',
     tags('P1'),
     () => {
       const { special } = customers
 
-      // Steps 1-4: blocked login and protected page
-      // (step 3, locked_out_user, is left out: one user type per test; SD-LOG-003 covers it)
+      // Steps 1-4: blocked logins and protected page
       LoginPage.visit()
       LoginPage.shouldBeDisplayed()
       LoginPage.loginButton.click()
       LoginPage.shouldShowError(messages.usernameRequired)
+      LoginPage.login(users.lockedOut, users.password)
+      LoginPage.shouldShowError(messages.lockedOut)
       CartPage.visit()
       LoginPage.shouldShowError(LoginPage.accessError('cart.html'))
 

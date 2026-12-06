@@ -12,8 +12,3 @@ export const user = Cypress.expose('user') || users.standard
 if (!USER_TYPES.includes(user)) {
   throw new Error(`Unknown user type "${user}". Use one of: ${USER_TYPES.join(', ')}`)
 }
-
-/** Registers tests only in runs of the given user type (user-specific checks). */
-export const onlyFor = (userType, register) => {
-  if (user === userType) register()
-}

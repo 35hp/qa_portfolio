@@ -1,3 +1,5 @@
+import { PAGE_LOAD_TIMEOUT } from '../support/timing'
+
 const textsOf = ($els) => Cypress._.map($els, (el) => el.innerText.trim())
 const toPrice = (text) => Number(text.replace('$', ''))
 
@@ -52,7 +54,7 @@ class InventoryPage {
   prices() { return this.itemPrices.then(($els) => textsOf($els).map(toPrice)) }
 
   shouldBeDisplayed() {
-    cy.location('pathname').should('eq', '/inventory.html')
+    cy.location('pathname', { timeout: PAGE_LOAD_TIMEOUT }).should('eq', '/inventory.html')
     cy.get('[data-test="title"]').should('have.text', 'Products')
     this.items.should('have.length', 6)
   }

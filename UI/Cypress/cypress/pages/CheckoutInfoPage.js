@@ -1,3 +1,5 @@
+import { PAGE_LOAD_TIMEOUT } from '../support/timing'
+
 class CheckoutInfoPage {
   get firstName() { return cy.get('[data-test="firstName"]') }
   get lastName() { return cy.get('[data-test="lastName"]') }
@@ -23,7 +25,7 @@ class CheckoutInfoPage {
   }
 
   shouldBeDisplayed() {
-    cy.location('pathname').should('eq', '/checkout-step-one.html')
+    cy.location('pathname', { timeout: PAGE_LOAD_TIMEOUT }).should('eq', '/checkout-step-one.html')
     cy.get('[data-test="title"]').should('have.text', 'Checkout: Your Information')
     this.firstName.should('be.visible')
     this.lastName.should('be.visible')
